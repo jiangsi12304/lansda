@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具导航 - 一站式访问主流AI服务</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: {
+                            100: '#374151',
+                            200: '#1F2937',
+                            300: '#111827'
+                        },
+                        light: {
+                            100: '#F9FAFB',
+                            200: '#F3F4F6',
+                            300: '#E5E7EB'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .gradient-bg {
+                @apply bg-gradient-to-br from-primary to-purple-600;
+            }
+            .text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-light-100 text-dark-200 dark:bg-dark-300 dark:text-light-100 transition-colors duration-300">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-dark-300/90 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <i class="fa fa-bolt text-primary text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-gradient">AI导航</h1>
+            </div>
+            
+            <!-- 搜索框 -->
+            <div class="relative w-full md:w-auto mb-4 md:mb-0 flex-grow md:flex-grow-0 md:mx-6">
+                <input 
+                    type="text" 
+                    id="search-input"
+                    placeholder="搜索AI工具..." 
+                    class="w-full md:w-64 px-5 py-2.5 rounded-full border border-light-300 dark:border-dark-100 bg-light-200 dark:bg-dark-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all"
+                >
+                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- 主题切换按钮 -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors">
+                    <i class="fa fa-moon-o dark:hidden text-lg"></i>
+                    <i class="fa fa-sun-o hidden dark:inline text-lg"></i>
+                </button>
+                
+                <!-- 收藏按钮 -->
+                <button id="favorites-btn" class="p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors relative">
+                    <i class="fa fa-star-o dark:fa-star-o text-lg"></i>
+                    <span id="favorites-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors">
+                    <i class="fa fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 桌面端导航菜单 -->
+        <nav class="hidden md:block border-t border-light-300 dark:border-dark-100">
+            <div class="container mx-auto px-4">
+                <ul class="flex overflow-x-auto scrollbar-hide py-2 space-x-1 md:space-x-4 text-sm">
+                    <li><button class="category-btn active px-3 py-1.5 rounded-full bg-primary/10 text-primary font-medium" data-category="all">全部工具</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="chat">对话聊天</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="code">代码开发</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="image">图像生成</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="video">视频处理</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="audio">音频处理</button></li>
+                    <li><button class="category-btn px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="design">设计工具</button></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- 移动端导航菜单 (默认隐藏) -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-light-300 dark:border-dark-100">
+            <div class="container mx-auto px-4 py-3">
+                <ul class="grid grid-cols-3 gap-2 text-sm">
+                    <li><button class="category-btn active w-full px-3 py-1.5 rounded-full bg-primary/10 text-primary font-medium" data-category="all">全部工具</button></li>
+                    <li><button class="category-btn w-full px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="chat">对话聊天</button></li>
+                    <li><button class="category-btn w-full px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="code">代码开发</button></li>
+                    <li><button class="category-btn w-full px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="image">图像生成</button></li>
+                    <li><button class="category-btn w-full px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="video">视频处理</button></li>
+                    <li><button class="category-btn w-full px-3 py-1.5 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors" data-category="audio">音频处理</button></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="gradient-bg text-white py-12 md:py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">发现并使用最棒的AI工具</h2>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 opacity-90">
+                一站式访问豆包、Kimi、DeepSeek等主流AI工具，提升你的工作效率和创造力
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#tools" class="bg-white text-primary font-medium px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all">
+                    浏览工具 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#about" class="bg-transparent border-2 border-white text-white font-medium px-6 py-3 rounded-lg hover:bg-white/10 transition-all">
+                    了解更多
+                </a>
+            </div>
+            
+            <!-- 统计数据 -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-12">
+                <div class="p-4">
+                    <div class="text-2xl md:text-3xl font-bold" id="tool-count">50+</div>
+                    <div class="text-sm opacity-80">AI工具</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-2xl md:text-3xl font-bold">8+</div>
+                    <div class="text-sm opacity-80">分类</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-2xl md:text-3xl font-bold">10k+</div>
+                    <div class="text-sm opacity-80">月访问</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色工具 -->
+    <section class="py-12 bg-white dark:bg-dark-200 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold">特色工具</h2>
+                <a href="#tools" class="text-primary font-medium hover:underline flex items-center">
+                    查看全部 <i class="fa fa-chevron-right ml-1 text-xs"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 豆包 -->
+                <a href="https://www.doubao.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="doubao" data-category="chat">
+                    <div class="bg-light-100 dark:bg-dark-300 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                                <i class="fa fa-comments text-orange-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="doubao">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">豆包</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">字节跳动推出的智能助手，擅长中文对话与创作</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full">对话聊天</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Kimi -->
+                <a href="https://kimi.moonshot.cn" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="kimi" data-category="chat">
+                    <div class="bg-light-100 dark:bg-dark-300 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                <i class="fa fa-rocket text-blue-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="kimi">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Kimi</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">moonshot推出的AI助手，长文本处理能力出色</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full">对话聊天</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- DeepSeek -->
+                <a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="deepseek" data-category="code">
+                    <div class="bg-light-100 dark:bg-dark-300 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                                <i class="fa fa-code text-purple-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="deepseek">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">DeepSeek</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">深度求索推出的AI模型，代码与数学能力突出</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">代码开发</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Midjourney -->
+                <a href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="midjourney" data-category="image">
+                    <div class="bg-light-100 dark:bg-dark-300 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                <i class="fa fa-picture-o text-green-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="midjourney">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Midjourney</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">知名AI图像生成工具，生成质量高，艺术风格多样</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-accent/10 text-accent px-2 py-0.5 rounded-full">图像生成</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI工具展示区 -->
+    <section id="tools" class="py-16 bg-light-100 dark:bg-dark-300 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">探索AI工具</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    精选当前市面上最受欢迎的AI工具，一键直达，高效便捷
+                </p>
+            </div>
+            
+            <!-- 工具筛选结果提示 -->
+            <div class="mb-8 flex justify-between items-center">
+                <div class="text-gray-600 dark:text-gray-300">
+                    显示 <span id="visible-count">24</span> 个工具中的 <span id="filtered-count">24</span> 个
+                </div>
+                <div class="flex items-center">
+                    <span class="text-sm text-gray-600 dark:text-gray-300 mr-2">排序:</span>
+                    <select id="sort-select" class="bg-light-200 dark:bg-dark-200 border-none rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+                        <option value="popular">按 popularity</option>
+                        <option value="newest">最新添加</option>
+                        <option value="name">按名称</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- 工具网格 -->
+            <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- ChatGPT -->
+                <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="chatgpt" data-category="chat">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                <i class="fa fa-comment text-green-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="chatgpt">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">ChatGPT</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">OpenAI推出的革命性对话AI，功能全面</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full">对话聊天</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Claude -->
+                <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="claude" data-category="chat">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                                <i class="fa fa-robot text-red-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="claude">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Claude</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">Anthropic推出的AI助手，安全性与可解释性强</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full">对话聊天</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Gemini -->
+                <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="gemini" data-category="chat">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                <i class="fa fa-star text-blue-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="gemini">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Gemini</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">Google推出的多模态AI模型，整合搜索能力</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full">对话聊天</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Copilot -->
+                <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="copilot" data-category="code">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="fa fa-github text-gray-700 dark:text-gray-300 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="copilot">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">GitHub Copilot</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">AI代码助手，实时提供代码建议和补全</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">代码开发</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- DALL-E -->
+                <a href="https://labs.openai.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="dalle" data-category="image">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                                <i class="fa fa-paint-brush text-purple-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="dalle">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">DALL-E</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">OpenAI的图像生成工具，文本描述生成图像</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-accent/10 text-accent px-2 py-0.5 rounded-full">图像生成</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Stable Diffusion -->
+                <a href="https://stabilityai.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="stablediffusion" data-category="image">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center">
+                                <i class="fa fa-magic text-indigo-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="stablediffusion">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Stable Diffusion</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">开源图像生成模型，可本地部署和定制</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-accent/10 text-accent px-2 py-0.5 rounded-full">图像生成</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Runway ML -->
+                <a href="https://runwayml.com" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="runway" data-category="video">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center">
+                                <i class="fa fa-film text-pink-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="runway">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Runway ML</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">AI视频编辑工具，支持多种视频生成和处理功能</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-blue-500/10 text-blue-500 px-2 py-0.5 rounded-full">视频处理</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Adobe Firefly -->
+                <a href="https://www.adobe.com/sensei/generative-ai/firefly.html" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="firefly" data-category="design">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                                <i class="fa fa-paint-brush text-red-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="firefly">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Adobe Firefly</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">Adobe的生成式AI工具，与Creative Cloud深度集成</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-purple-500/10 text-purple-500 px-2 py-0.5 rounded-full">设计工具</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- ElevenLabs -->
+                <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="elevenlabs" data-category="audio">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                <i class="fa fa-microphone text-green-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="elevenlabs">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">ElevenLabs</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">AI语音生成平台，支持多种语言和声音克隆</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full">音频处理</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Whisper -->
+                <a href="https://openai.com/research/whisper" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="whisper" data-category="audio">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="fa fa-volume-up text-gray-700 dark:text-gray-300 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="whisper">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Whisper</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">OpenAI的语音识别模型，支持多语言转录</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full">音频处理</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Leonardo AI -->
+                <a href="https://leonardo.ai" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="leonardo" data-category="image">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
+                                <i class="fa fa-image text-amber-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="leonardo">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Leonardo AI</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">专注于游戏资产和概念艺术的AI图像生成器</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-accent/10 text-accent px-2 py-0.5 rounded-full">图像生成</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- CodeLlama -->
+                <a href="https://ai.meta.com/resources/models-and-libraries/codellama/" target="_blank" rel="noopener noreferrer" class="tool-card group" data-id="codellama" data-category="code">
+                    <div class="bg-white dark:bg-dark-200 rounded-xl shadow-sm p-5 h-full flex flex-col card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                <i class="fa fa-code-fork text-blue-500 text-xl"></i>
+                            </div>
+                            <button class="favorite-btn p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-accent" data-id="codellama">
+                                <i class="fa fa-star-o"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">CodeLlama</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3 flex-grow">Meta的开源代码生成模型，支持多种编程语言</p>
+                        <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                            <span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">代码开发</span>
+                            <span class="ml-auto flex items-center">
+                                <i class="fa fa-external-link mr-1"></i> 官方网站
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-12">
+                <button id="load-more-btn" class="bg-white dark:bg-dark-200 border border-primary text-primary font-medium px-6 py-3 rounded-lg hover:bg-primary/5 transition-all">
+                    加载更多工具 <i class="fa fa-refresh ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具分类介绍 -->
+    <section class="py-16 bg-white dark:bg-dark-200 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">AI工具分类</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    探索不同类别的AI工具，找到最适合你需求的解决方案
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-light-100 dark:bg-dark-300 rounded-xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fa fa-comments text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">对话聊天</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        智能对话助手，可用于问答、创作、学习等多种场景，提供自然流畅的交互体验。
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline flex items-center category-link" data-category="chat">
+                        浏览对话工具 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-light-100 dark:bg-dark-300 rounded-xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-5">
+                        <i class="fa fa-code text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">代码开发</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        辅助编程的AI工具，提供代码生成、补全、解释和调试功能，提高开发效率。
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline flex items-center category-link" data-category="code">
+                        浏览开发工具 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-light-100 dark:bg-dark-300 rounded-xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-lg bg-accent/10 flex items-center justify-center mb-5">
+                        <i class="fa fa-picture-o text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">图像生成</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        根据文本描述生成高质量图像的工具，支持多种风格和场景，激发创意灵感。
+                    </p>
+                    <a href="#" class="text-primary font-medium hover:underline flex items-center category-link" data-category="image">
+                        浏览图像工具 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于部分 -->
+    <section id="about" class="py-16 bg-light-100 dark:bg-dark-300 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6">关于本项目</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-6">
+                    这是一个开源的AI工具导航网站，旨在为用户提供便捷的AI工具访问入口。
+                    我们收集并整理了当前主流的AI工具，帮助用户快速找到并使用适合自己的工具。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-dark dark:bg-light-100 text-white dark:text-dark-300 font-medium px-6 py-3 rounded-lg hover:bg-dark/80 dark:hover:bg-light-200 transition-all">
+                        <i class="fa fa-github mr-2"></i> GitHub仓库
+                    </a>
+                    <a href="#" class="inline-flex items-center bg-white dark:bg-dark-200 border border-primary text-primary font-medium px-6 py-3 rounded-lg hover:bg-primary/5 transition-all">
+                        <i class="fa fa-envelope mr-2"></i> 联系我们
+                    </a>
+                </div>
+                
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                    <p>本项目不隶属于任何AI服务提供商，仅提供第三方链接。</p>
+                    <p class="mt-2">所有商标和版权归各自所有者所有。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 收藏夹模态框 (默认隐藏) -->
+    <div id="favorites-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="modal-backdrop"></div>
+        <div class="relative bg-white dark:bg-dark-200 rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+            <div class="p-6 border-b border-light-300 dark:border-dark-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold">我的收藏</h3>
+                <button id="close-modal-btn" class="p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="favorites-container" class="flex-grow p-6 overflow-y-auto">
+                <div id="no-favorites" class="text-center py-12">
+                    <i class="fa fa-star-o text-4xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                    <p class="text-gray-500 dark:text-gray-400">你还没有收藏任何工具</p>
+                    <p class="text-sm text-gray-400 dark:text-gray-500 mt-2">浏览工具并点击星星图标添加到收藏</p>
+                </div>
+                
+                <div id="favorites-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden">
+                    <!-- 收藏的工具将在这里动态显示 -->
+                </div>
+            </div>
+            
+            <div class="p-6 border-t border-light-300 dark:border-dark-100 flex justify-end">
+                <button id="clear-favorites-btn" class="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 font-medium transition-colors hidden">
+                    清空收藏
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark-300 dark:bg-dark-200 text-white dark:text-light-100 py-12 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                    <i class="fa fa-bolt text-primary text-2xl"></i>
+                    <h2 class="text-xl font-bold">AI导航</h2>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-github text-xl"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-twitter text-xl"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fa fa-envelope text-xl"></i></a>
+                </div>
+                
+                <p class="text-gray-400 text-sm">
+                    &copy; 2023 AI导航. 保留所有权利.
+                </p>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-dark-100 dark:border-dark-300 flex flex-col md:flex-row justify-center md:justify-between items-center">
+                <div class="flex flex-wrap justify-center gap-4 mb-4 md:mb-0">
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">隐私政策</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">使用条款</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">关于我们</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">联系我们</a>
+                </div>
+                
+                <div class="text-sm text-gray-500">
+                    本网站仅供学习和参考使用
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM元素引用
+            const themeToggle = document.getElementById('theme-toggle');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const searchInput = document.getElementById('search-input');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const categoryLinks = document.querySelectorAll('.category-link');
+            const toolCards = document.querySelectorAll('.tool-card');
+            const favoriteBtns = document.querySelectorAll('.favorite-btn');
+            const favoritesBtn = document.getElementById('favorites-btn');
+            const favoritesCount = document.getElementById('favorites-count');
+            const favoritesModal = document.getElementById('favorites-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const favoritesContainer = document.getElementById('favorites-container');
+            const noFavorites = document.getElementById('no-favorites');
+            const favoritesList = document.getElementById('favorites-list');
+            const clearFavoritesBtn = document.getElementById('clear-favorites-btn');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            const sortSelect = document.getElementById('sort-select');
+            const visibleCountEl = document.getElementById('visible-count');
+            const filteredCountEl = document.getElementById('filtered-count');
+            const toolCountEl = document.getElementById('tool-count');
+            
+            // 初始化变量
+            let favorites = JSON.parse(localStorage.getItem('aiToolFavorites')) || [];
+            let currentCategory = 'all';
+            let searchQuery = '';
+            const totalTools = toolCards.length;
+            
+            // 更新工具计数
+            toolCountEl.textContent = `${totalTools}+`;
+            visibleCountEl.textContent = totalTools;
+            filteredCountEl.textContent = totalTools;
+            
+            // 初始化主题
+            if (localStorage.getItem('theme') === 'dark' || 
+                (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            
+            // 更新收藏计数
+            updateFavoritesCount();
+            
+            // 初始化收藏按钮状态
+            updateFavoriteButtons();
+            
+            // 主题切换
+            themeToggle.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            // 移动端菜单切换
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 分类筛选
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 更新活跃状态
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary/10', 'text-primary');
+                        b.classList.add('hover:bg-light-200', 'dark:hover:bg-dark-100');
+                    });
+                    btn.classList.add('active', 'bg-primary/10', 'text-primary');
+                    btn.classList.remove('hover:bg-light-200', 'dark:hover:bg-dark-100');
+                    
+                    // 设置当前分类并筛选
+                    currentCategory = btn.dataset.category;
+                    filterTools();
+                    
+                    // 关闭移动菜单
+                    mobileMenu.classList.add('hidden');
+                    
+                    // 滚动到工具区域
+                    document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // 分类链接
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = link.dataset.category;
+                    
+                    // 触发对应分类按钮的点击事件
+                    const targetBtn = document.querySelector(`.category-btn[data-category="${category}"]`);
+                    if (targetBtn) {
+                        targetBtn.click();
+                    }
+                });
+            });
+            
+            // 搜索功能
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                filterTools();
+            });
+            
+            // 收藏功能
+            favoriteBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const toolId = btn.dataset.id;
+                    const toolCard = btn.closest('.tool-card');
+                    const toolName = toolCard.querySelector('h3').textContent;
+                    const toolCategory = toolCard.dataset.category;
+                    const toolUrl = toolCard.href;
+                    
+                    // 检查是否已收藏
+                    const index = favorites.findIndex(item => item.id === toolId);
+                    
+                    if (index === -1) {
+                        // 添加收藏
+                        favorites.push({
+                            id: toolId,
+                            name: toolName,
+                            category: toolCategory,
+                            url: toolUrl
+                        });
+                        btn.innerHTML = '<i class="fa fa-star text-accent"></i>';
+                    } else {
+                        // 取消收藏
+                        favorites.splice(index, 1);
+                        btn.innerHTML = '<i class="fa fa-star-o"></i>';
+                    }
+                    
+                    // 保存到本地存储
+                    localStorage.setItem('aiToolFavorites', JSON.stringify(favorites));
+                    
+                    // 更新收藏计数
+                    updateFavoritesCount();
+                    
+                    // 更新收藏列表
+                    updateFavoritesList();
+                });
+            });
+            
+            // 打开收藏夹模态框
+            favoritesBtn.addEventListener('click', () => {
+                updateFavoritesList();
+                favoritesModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+            });
+            
+            // 关闭收藏夹模态框
+            function closeModal() {
+                favoritesModal.classList.add('hidden');
+                document.body.style.overflow = ''; // 恢复滚动
+            }
+            
+            closeModalBtn.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', closeModal);
+            
+            // 清空收藏
+            clearFavoritesBtn.addEventListener('click', () => {
+                if (confirm('确定要清空所有收藏吗？')) {
+                    favorites = [];
+                    localStorage.setItem('aiToolFavorites', JSON.stringify(favorites));
+                    updateFavoritesCount();
+                    updateFavoriteButtons();
+                    updateFavoritesList();
+                }
+            });
+            
+            // 加载更多按钮
+            loadMoreBtn.addEventListener('click', () => {
+                // 模拟加载更多
+                loadMoreBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 加载中...';
+                
+                setTimeout(() => {
+                    loadMoreBtn.innerHTML = '没有更多工具了';
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }, 1500);
+            });
+            
+            // 排序功能
+            sortSelect.addEventListener('change', () => {
+                const sortBy = sortSelect.value;
+                const toolsGrid = document.getElementById('tools-grid');
+                
+                // 将工具卡片转换为数组
+                const cardsArray = Array.from(toolCards);
+                
+                // 根据选择的排序方式排序
+                if (sortBy === 'name') {
+                    cardsArray.sort((a, b) => {
+                        const nameA = a.querySelector('h3').textContent.toLowerCase();
+                        const nameB = b.querySelector('h3').textContent.toLowerCase();
+                        return nameA.localeCompare(nameB);
+                    });
+                } else if (sortBy === 'newest') {
+                    // 假设最后添加的工具在后面，反转顺序
+                    cardsArray.reverse();
+                }
+                // 'popular' 是默认排序，不做处理
+                
+                // 重新添加到网格中
+                cardsArray.forEach(card => {
+                    toolsGrid.appendChild(card);
+                });
+            });
+            
+            // 工具筛选函数
+            function filterTools() {
+                let visibleCount = 0;
+                
+                toolCards.forEach(card => {
+                    const toolCategory = card.dataset.category;
+                    const toolName = card.querySelector('h3').textContent.toLowerCase();
+                    const toolDescription = card.querySelector('p').textContent.toLowerCase();
+                    
+                    // 检查分类和搜索条件
+                    const categoryMatch = currentCategory === 'all' || toolCategory === currentCategory;
+                    const searchMatch = searchQuery === '' || 
+                                       toolName.includes(searchQuery) || 
+                                       toolDescription.includes(searchQuery);
+                    
+                    // 显示或隐藏卡片
+                    if (categoryMatch && searchMatch) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // 更新计数
+                filteredCountEl.textContent = visibleCount;
+            }
+            
+            // 更新收藏计数
+            function updateFavoritesCount() {
+                favoritesCount.textContent = favorites.length;
+                
+                // 如果没有收藏，隐藏清空按钮
+                if (favorites.length === 0) {
+                    clearFavoritesBtn.classList.add('hidden');
+                } else {
+                    clearFavoritesBtn.classList.remove('hidden');
+                }
+            }
+            
+            // 更新收藏按钮状态
+            function updateFavoriteButtons() {
+                favoriteBtns.forEach(btn => {
+                    const toolId = btn.dataset.id;
+                    const isFavorite = favorites.some(item => item.id === toolId);
+                    
+                    if (isFavorite) {
+                        btn.innerHTML = '<i class="fa fa-star text-accent"></i>';
+                    } else {
+                        btn.innerHTML = '<i class="fa fa-star-o"></i>';
+                    }
+                });
+            }
+            
+            // 更新收藏列表
+            function updateFavoritesList() {
+                // 清空现有列表
+                favoritesList.innerHTML = '';
+                
+                if (favorites.length === 0) {
+                    // 显示空状态
+                    noFavorites.classList.remove('hidden');
+                    favoritesList.classList.add('hidden');
+                } else {
+                    // 隐藏空状态，显示列表
+                    noFavorites.classList.add('hidden');
+                    favoritesList.classList.remove('hidden');
+                    
+                    // 添加收藏的工具
+                    favorites.forEach(item => {
+                        const favoriteItem = document.createElement('a');
+                        favoriteItem.href = item.url;
+                        favoriteItem.target = '_blank';
+                        favoriteItem.rel = 'noopener noreferrer';
+                        favoriteItem.className = 'bg-light-100 dark:bg-dark-300 rounded-lg p-4 flex items-center justify-between card-hover';
+                        
+                        // 获取分类标签样式
+                        let categoryClass = 'bg-primary/10 text-primary';
+                        if (item.category === 'code') categoryClass = 'bg-secondary/10 text-secondary';
+                        if (item.category === 'image') categoryClass = 'bg-accent/10 text-accent';
+                        if (item.category === 'video') categoryClass = 'bg-blue-500/10 text-blue-500';
+                        if (item.category === 'audio') categoryClass = 'bg-green-500/10 text-green-500';
+                        if (item.category === 'design') categoryClass = 'bg-purple-500/10 text-purple-500';
+                        
+                        favoriteItem.innerHTML = `
+                            <div>
+                                <h4 class="font-medium">${item.name}</h4>
+                                <div class="flex items-center mt-1">
+                                    <span class="${categoryClass} text-xs px-2 py-0.5 rounded-full">
+                                        ${getCategoryName(item.category)}
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="remove-favorite p-2 rounded-full hover:bg-light-200 dark:hover:bg-dark-100 transition-colors text-gray-400 hover:text-red-500" data-id="${item.id}">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        `;
+                        
+                        favoritesList.appendChild(favoriteItem);
+                    });
+                    
+                    // 添加删除收藏事件
+                    document.querySelectorAll('.remove-favorite').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            
+                            const toolId = btn.dataset.id;
+                            favorites = favorites.filter(item => item.id !== toolId);
+                            
+                            // 保存到本地存储
+                            localStorage.setItem('aiToolFavorites', JSON.stringify(favorites));
+                            
+                            // 更新收藏计数和按钮
+                            updateFavoritesCount();
+                            updateFavoriteButtons();
+                            updateFavoritesList();
+                        });
+                    });
+                }
+            }
+            
+            // 获取分类名称
+            function getCategoryName(category) {
+                const categories = {
+                    'chat': '对话聊天',
+                    'code': '代码开发',
+                    'image': '图像生成',
+                    'video': '视频处理',
+                    'audio': '音频处理',
+                    'design': '设计工具'
+                };
+                return categories[category] || category;
+            }
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
